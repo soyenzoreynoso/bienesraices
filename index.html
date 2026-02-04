@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Estate | Inmobiliaria de Lujo</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3 sticky-top">
+        <div class="container">
+            <a class="navbar-brand fs-3 fw-bold" href="index.html">ELITE ESTATE</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link px-3" href="#">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#propiedades">Propiedades</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="#servicios">Servicios</a></li>
+                    <li class="nav-item ms-lg-3 mt-3 mt-lg-0">
+                        <a class="btn btn-outline-gold px-4 py-2 w-100" href="vender.html">VENDER MI CASA</a>
+                    </li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a class="btn btn-gold px-4 py-2 w-100" href="contacto.html">CONTACTO</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-luxury d-flex align-items-center">
+    <div class="container text-center text-white">
+        <h6 class="text-gold fw-bold text-uppercase ls-3 animate__animated animate__fadeInDown">Real Estate de Alto Standing</h6>
+        <h1 class="display-1 fw-bold mb-3 animate__animated animate__fadeInUp" style="font-family: 'Playfair Display', serif;">
+            Donde el Lujo <br> Encuentra su Hogar
+        </h1>
+        <p class="lead fs-4 animate__animated animate__fadeInUp animate__delay-1s opacity-75">
+            Propiedades exclusivas en las ubicaciones más prestigiosas de España.
+        </p>
+    </div>
+</header>
+    <section class="container buscador-posicion-relativa">
+    <div class="card shadow-lg border-0 p-4 p-lg-5 rounded-4 bg-white animate__animated animate__fadeInUp animate__delay-1s">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label fw-bold small text-secondary">UBICACIÓN PREFERENTE</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-0 text-gold"><i class="fas fa-map-marker-alt"></i></span>
+                    <select class="form-select border-0 bg-light py-3" id="filtroCiudad">
+                        <option value="todas">Todas las ciudades</option>
+                        <option value="Madrid">Madrid</option>
+                        <option value="Barcelona">Barcelona</option>
+                        <option value="Valencia">Valencia</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-bold small text-secondary">PRECIO HASTA</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-0 text-gold"><i class="fas fa-euro-sign"></i></span>
+                    <input type="number" class="form-control border-0 bg-light py-3" id="filtroPrecio" placeholder="Ej: 2,000,000">
+                </div>
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button class="btn btn-gold w-100 py-3 fw-bold shadow-sm" onclick="aplicarFiltros()">
+                    <i class="fas fa-search me-2"></i>BUSCAR
+                </button>
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <button class="btn btn-outline-dark w-100 py-3 fw-bold border-2 shadow-sm" onclick="mostrarFavoritos()">
+                    <i class="fas fa-heart text-danger me-2"></i>MIS FAVORITOS
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section id="propiedades" class="py-5 bg-light">
+        <div class="container mt-5 pt-4">
+            <div class="d-flex justify-content-between align-items-center mb-5 border-bottom pb-3">
+                <h2 class="fw-bold m-0 h1" style="font-family: 'Playfair Display', serif;">Propiedades Destacadas</h2>
+                <span class="badge bg-dark rounded-pill px-4 py-2" id="contadorResultados">Cargando...</span>
+            </div>
+            <div class="row g-4" id="contenedorCards">
+                </div> 
+        </div>
+    </section>
+
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80" class="img-fluid rounded-4 shadow-lg" alt="Interior">
+                </div>
+                <div class="col-lg-6">
+                    <h6 class="text-gold fw-bold text-uppercase ls-2">Exclusividad Garantizada</h6>
+                    <h2 class="display-5 fw-bold mb-4" style="font-family: 'Playfair Display', serif;">Más que una inmobiliaria, su socio patrimonial</h2>
+                    <div class="d-flex mb-4 border-bottom pb-3">
+                        <div class="me-3 text-gold fs-4"><i class="fas fa-check-circle"></i></div>
+                        <div>
+                            <h5 class="fw-bold">Acceso Off-Market</h5>
+                            <p class="text-secondary small mb-0">Propiedades exclusivas que no se publican en portales convencionales.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex mb-4">
+                        <div class="me-3 text-gold fs-4"><i class="fas fa-check-circle"></i></div>
+                        <div>
+                            <h5 class="fw-bold">Discreción Absoluta</h5>
+                            <p class="text-secondary small mb-0">Máxima confidencialidad en cada transacción y trato personalizado.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h6 class="text-gold fw-bold text-uppercase ls-2">Nuestra Expertise</h6>
+                <h2 class="display-5 fw-bold" style="font-family: 'Playfair Display', serif;">Servicios a Medida</h2>
+                <div class="mx-auto bg-gold" style="height: 3px; width: 60px;"></div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3 text-center">
+                    <div class="p-4 h-100 bg-white shadow-sm rounded-4 border-0 transition-hover">
+                        <div class="text-gold fs-1 mb-3"><i class="fas fa-hand-holding-usd"></i></div>
+                        <h5 class="fw-bold">Gestión de Activos</h5>
+                        <p class="text-muted small">Estrategias de comercialización premium para sus propiedades.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 text-center">
+                    <div class="p-4 h-100 bg-white shadow-sm rounded-4 border-0 transition-hover">
+                        <div class="text-gold fs-1 mb-3"><i class="fas fa-balance-scale"></i></div>
+                        <h5 class="fw-bold">Legal & Fiscal</h5>
+                        <p class="text-muted small">Asesoramiento integral en contratos y normativas vigentes.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 text-center">
+                    <div class="p-4 h-100 bg-white shadow-sm rounded-4 border-0 transition-hover">
+                        <div class="text-gold fs-1 mb-3"><i class="fas fa-user-tie"></i></div>
+                        <h5 class="fw-bold">Personal Shopper</h5>
+                        <p class="text-muted small">Búsqueda activa y filtrado de su residencia ideal.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 text-center">
+                    <div class="p-4 h-100 bg-white shadow-sm rounded-4 border-0 transition-hover">
+                        <div class="text-gold fs-1 mb-3"><i class="fas fa-chart-line"></i></div>
+                        <h5 class="fw-bold">Valoración Real</h5>
+                        <p class="text-muted small">Informes detallados y objetivos del mercado inmobiliario.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-dark text-white">
+        <div class="container py-4">
+            <div class="row g-4 text-center" id="stats-section">
+                <div class="col-6 col-md-3">
+                    <h2 class="display-4 fw-bold text-gold mb-0">+<span class="counter" data-target="150">0</span></h2>
+                    <p class="text-secondary small text-uppercase ls-1 mt-2">Propiedades Vendidas</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h2 class="display-4 fw-bold text-gold mb-0"><span class="counter" data-target="500">0</span>M</h2>
+                    <p class="text-secondary small text-uppercase ls-1 mt-2">Activos Gestionados</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h2 class="display-4 fw-bold text-gold mb-0"><span class="counter" data-target="98">0</span>%</h2>
+                    <p class="text-secondary small text-uppercase ls-1 mt-2">Satisfacción</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <h2 class="display-4 fw-bold text-gold mb-0"><span class="counter" data-target="15">0</span></h2>
+                    <p class="text-secondary small text-uppercase ls-1 mt-2">Años de Éxito</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light">
+    <div class="container py-5">
+        <div class="bg-white shadow-lg rounded-4 p-5 border-0 animate__animated animate__fadeIn">
+            <div class="row align-items-center">
+                <div class="col-lg-4 border-end-md text-center text-lg-start">
+                    <h6 class="text-gold fw-bold mb-2 ls-1">RED DE CONFIANZA</h6>
+                    <h3 class="fw-bold mb-3" style="font-family: 'Playfair Display', serif;">Alianzas Estratégicas</h3>
+                    <p class="text-muted small mb-0">Colaboramos con las instituciones más prestigiosas para garantizar la seguridad de su patrimonio.</p>
+                </div>
+                
+                <div class="col-lg-8 ps-lg-5 mt-4 mt-lg-0">
+                    <div class="row g-3">
+                        <div class="col-6 col-md-3 text-center">
+                            <div class="alliance-card p-3 border rounded-3 bg-light transition-all">
+                                <i class="fas fa-university text-gold fs-3 mb-2 d-block"></i>
+                                <span class="fw-bold small text-muted text-uppercase ls-1">Bancario</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3 text-center">
+                            <div class="alliance-card p-3 border rounded-3 bg-light transition-all">
+                                <i class="fas fa-gavel text-gold fs-3 mb-2 d-block"></i>
+                                <span class="fw-bold small text-muted text-uppercase ls-1">Legal</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3 text-center">
+                            <div class="alliance-card p-3 border rounded-3 bg-light transition-all">
+                                <i class="fas fa-shield-alt text-gold fs-3 mb-2 d-block"></i>
+                                <span class="fw-bold small text-muted text-uppercase ls-1">Seguros</span>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3 text-center">
+                            <div class="alliance-card p-3 border rounded-3 bg-light transition-all">
+                                <i class="fas fa-file-signature text-gold fs-3 mb-2 d-block"></i>
+                                <span class="fw-bold small text-muted text-uppercase ls-1">Notaría</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section class="py-5 bg-white overflow-hidden">
+    <div class="container py-5 text-center">
+        <h6 class="text-gold fw-bold text-uppercase ls-2 animate__animated animate__fadeIn">Experiencias</h6>
+        <h2 class="display-5 fw-bold mb-5" style="font-family: 'Playfair Display', serif;">Clientes Satisfechos</h2>
+        
+        <div class="row g-4 text-start">
+            <div class="col-md-4 animate__animated animate__fadeInUp">
+                <div class="card testimonial-card border-0 shadow-sm p-4 h-100 rounded-4 position-relative">
+                    <div class="quote-icon"><i class="fas fa-quote-left text-light opacity-50"></i></div>
+                    <div class="mb-3 text-gold small">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="fst-italic text-secondary mb-4 position-relative z-1">"Servicio impecable. Encontraron el ático de mis sueños en tiempo récord con total discreción y profesionalismo."</p>
+                    <div class="d-flex align-items-center mt-auto">
+                        <div class="avatar-placeholder bg-gold-gradient rounded-circle me-3 d-flex align-items-center justify-content-center text-white fw-bold">CM</div>
+                        <div>
+                            <h6 class="fw-bold mb-0">Carlos Mendoza</h6>
+                            <small class="text-gold text-uppercase ls-1" style="font-size: 0.7rem;">Inversionista Privado</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 animate__animated animate__fadeInUp animate__delay-1s">
+                <div class="card testimonial-card border-0 shadow-sm p-4 h-100 rounded-4 position-relative">
+                    <div class="quote-icon"><i class="fas fa-quote-left text-light opacity-50"></i></div>
+                    <div class="mb-3 text-gold small">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="fst-italic text-secondary mb-4 position-relative z-1">"El proceso de venta fue transparente. Lograron superar el precio de mercado esperado gracias a su red de contactos exclusiva."</p>
+                    <div class="d-flex align-items-center mt-auto">
+                        <div class="avatar-placeholder bg-gold-gradient rounded-circle me-3 d-flex align-items-center justify-content-center text-white fw-bold">ER</div>
+                        <div>
+                            <h6 class="fw-bold mb-0">Elena Rodríguez</h6>
+                            <small class="text-gold text-uppercase ls-1" style="font-size: 0.7rem;">Propietaria</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 animate__animated animate__fadeInUp animate__delay-2s">
+                <div class="card testimonial-card border-0 shadow-sm p-4 h-100 rounded-4 position-relative">
+                    <div class="quote-icon"><i class="fas fa-quote-left text-light opacity-50"></i></div>
+                    <div class="mb-3 text-gold small">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="fst-italic text-secondary mb-4 position-relative z-1">"Sin duda, la mejor inmobiliaria de lujo. Atención personalizada de principio a fin, cuidando cada detalle legal y financiero."</p>
+                    <div class="d-flex align-items-center mt-auto">
+                        <div class="avatar-placeholder bg-gold-gradient rounded-circle me-3 d-flex align-items-center justify-content-center text-white fw-bold">MS</div>
+                        <div>
+                            <h6 class="fw-bold mb-0">Marc Stevens</h6>
+                            <small class="text-gold text-uppercase ls-1" style="font-size: 0.7rem;">CEO Tech Global</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <footer class="bg-dark text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h3 class="fw-bold text-gold mb-3" style="font-family: 'Playfair Display', serif;">ELITE ESTATE</h3>
+                    <p class="text-secondary small">Redefiniendo el lujo inmobiliario. Excelencia y discreción en cada transacción desde 2010.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="#" class="text-white fs-5 social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white fs-5 social-link"><i class="fab fa-x-twitter"></i></a>
+                        <a href="#" class="text-white fs-5 social-link"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 offset-lg-1">
+                    <h6 class="fw-bold text-gold mb-3">Navegación</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="#" class="text-secondary text-decoration-none mb-2 d-block hover-gold">Inicio</a></li>
+                        <li><a href="#propiedades" class="text-secondary text-decoration-none mb-2 d-block hover-gold">Propiedades</a></li>
+                        <li><a href="vender.html" class="text-secondary text-decoration-none mb-2 d-block hover-gold">Vender mi Casa</a></li>
+                        <li><a href="contacto.html" class="text-secondary text-decoration-none d-block hover-gold">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="fw-bold text-gold mb-3">Newsletter Exclusivo</h6>
+                    <form id="newsletterForm" class="input-group">
+                        <input type="email" class="form-control bg-transparent border-secondary text-white" placeholder="Su email" required>
+                        <button class="btn btn-gold" type="submit">OK</button>
+                    </form>
+                    <small id="newsletterMsg" class="text-gold mt-2 d-none">Suscrito con éxito.</small>
+                </div>
+            </div>
+            <hr class="border-secondary my-5">
+            <p class="text-center small text-secondary mb-0">&copy; 2026 Elite Estate Luxury. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/tu_numero" class="btn-whatsapp shadow-lg" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+    <div class="modal fade" id="modalPropiedad" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 overflow-hidden">
+                <div class="modal-body p-0">
+                    <button type="button" class="btn-close btn-close-white position-absolute end-0 top-0 m-3 z-3 shadow" data-bs-dismiss="modal"></button>
+                    <div class="row g-0">
+                        <div class="col-md-6"><img src="" id="modalImg" class="img-fluid h-100 object-fit-cover" style="min-height: 400px;"></div>
+                        <div class="col-md-6 p-5 d-flex flex-column justify-content-center bg-white text-start">
+                            <h2 id="modalTitulo" class="fw-bold mb-1 display-6"></h2>
+                            <p id="modalCiudad" class="text-gold fw-bold mb-3 text-uppercase small ls-2"></p>
+                            <h3 id="modalPrecio" class="text-dark fw-bold mb-4"></h3>
+                            <button class="btn btn-dark w-100 py-3 fw-bold">SOLICITAR DOSSIER PRIVADO</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

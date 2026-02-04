@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venda su Propiedad | Elite Estate Luxury</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-dark bg-dark py-3">
+        <div class="container">
+            <a class="navbar-brand fs-3 fw-bold" href="index.html">ELITE ESTATE</a>
+            <a href="index.html" class="btn btn-outline-light btn-sm">Volver al Inicio</a>
+        </div>
+    </nav>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                        <div class="row g-0">
+                            <div class="col-md-4 bg-dark text-white p-5 d-flex flex-column justify-content-center text-center">
+                                <i class="fas fa-house-chimney-window fs-1 text-gold mb-4"></i>
+                                <h4 class="fw-bold">Valoración Gratuita</h4>
+                                <p class="small text-secondary">Descubra el valor real de su activo en el mercado actual de lujo.</p>
+                                <hr class="border-secondary my-4">
+                                <p class="small fst-italic">"Discreción absoluta y trato preferencial en cada paso."</p>
+                            </div>
+                            
+                            <div class="col-md-8 p-4 p-lg-5 bg-white">
+                                <h2 class="fw-bold mb-2">Confíe en los Expertos</h2>
+                                <p class="text-muted mb-4">Complete el formulario y nuestro equipo patrimonial le contactará en menos de 24 horas.</p>
+
+                                <form id="formVender" class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">Nombre Completo</label>
+                                        <input type="text" class="form-control border-0 bg-light py-3" placeholder="Ej: Juan Pérez" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">Teléfono de Contacto</label>
+                                        <input type="tel" class="form-control border-0 bg-light py-3" placeholder="+34 000 000 000" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label small fw-bold">Ubicación de la Propiedad</label>
+                                        <input type="text" class="form-control border-0 bg-light py-3" placeholder="Ej: La Moraleja, Madrid" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">Tipo de Inmueble</label>
+                                        <select class="form-select border-0 bg-light py-3">
+                                            <option>Villa / Mansión</option>
+                                            <option>Ático / Penthouse</option>
+                                            <option>Apartamento de Lujo</option>
+                                            <option>Otros</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-bold">Precio Estimado (€)</label>
+                                        <input type="number" class="form-control border-0 bg-light py-3" placeholder="Ej: 1500000">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label small fw-bold">Mensaje / Detalles Adicionales</label>
+                                        <textarea class="form-control border-0 bg-light py-3" rows="3"></textarea>
+                                    </div>
+                                    <div class="col-12 mt-4">
+                                        <label class="form-label fw-bold small text-secondary">FOTOGRAFÍAS DE LA PROPIEDAD</label>
+                                                <div class="upload-container d-flex flex-column align-items-center justify-content-center p-4 border border-2 border-dashed rounded-4 bg-light position-relative" id="dropzone">
+                                                    <input type="file" class="form-control position-absolute opacity-0 w-100 h-100" id="fotosCasa" name="fotosCasa" accept="image/*" multiple style="cursor: pointer;">
+                                                    <i class="fas fa-camera-retro text-gold fs-1 mb-2"></i>
+                                                    <p class="small text-muted mb-0">Arrastre sus imágenes o haga clic para buscar</p>
+                                                    <div id="fileCounter" class="badge bg-gold mt-2 d-none">0 archivos seleccionados</div>
+                                                </div>
+                                        <small class="text-muted mt-1 d-block" style="font-size: 0.75rem;">Formatos aceptados: JPG, PNG. Máximo 10MB por archivo.</small>
+</div>
+                                        <button type="submit" class="btn btn-gold w-100 py-3 fw-bold shadow">SOLICITAR VALORACIÓN PROFESIONAL</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

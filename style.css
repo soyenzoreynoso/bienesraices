@@ -1,0 +1,211 @@
+:root {
+    --gold: #c5a059;
+    --dark: #1a1a1a;
+    --light: #f8f9fa;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: #333;
+}
+
+h1, h2, h3, .navbar-brand {
+    font-family: 'Playfair Display', serif;
+}
+
+/* --- BOTONES --- */
+.btn-gold {
+    background-color: var(--gold);
+    color: white;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-gold:hover {
+    background-color: #b38f4d;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(197, 160, 89, 0.4);
+}
+
+.btn-outline-gold {
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    transition: all 0.3s ease;
+}
+
+.btn-outline-gold:hover {
+    background-color: var(--gold);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* --- FAVORITOS --- */
+.btn-favorito {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    color: #ccc;
+}
+
+.btn-favorito.active {
+    color: #e74c3c;
+}
+
+/* --- REDES SOCIALES --- */
+.social-link {
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.social-link:hover {
+    color: var(--gold) !important;
+    transform: translateY(-3px);
+}
+
+/* --- CONTADORES --- */
+.counter {
+    font-family: 'Playfair Display', serif;
+}
+
+/* --- FORMULARIOS --- */
+.form-control:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 0.25rem rgba(197, 160, 89, 0.25);
+}
+
+
+.border-dashed {
+    border-style: dashed !important;
+    border-color: #c5a059 !important; /* El dorado de tu marca */
+    transition: all 0.3s ease;
+}
+
+.upload-container:hover {
+    background-color: #fdfaf4 !important; /* Un crema muy suave */
+    border-color: #000 !important;
+}
+
+.opacity-0 {
+    opacity: 0;
+}
+
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    min-height: 60vh;
+}
+
+/* --- NUEVO HERO Y BUSCADOR SUPERPUESTO --- */
+.hero-luxury {
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3)), 
+                url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Efecto Parallax elegante */
+    height: 85vh; /* Ocupa gran parte de la pantalla inicial */
+    position: relative;
+}
+
+.buscador-posicion-relativa {
+    margin-top: -80px; /* Sube el buscador sobre el Hero */
+    position: relative;
+    z-index: 10; /* Asegura que esté por encima de la imagen */
+}
+
+.ls-3 { letter-spacing: 3px; }
+
+/* Ajuste para inputs del buscador */
+.input-group-text {
+    border-radius: 0.5rem 0 0 0.5rem !important;
+}
+.form-select, .form-control {
+    border-radius: 0 0.5rem 0.5rem 0 !important;
+}
+
+/* Efecto suave para el buscador */
+.buscador-posicion-relativa .card {
+    border-bottom: 4px solid var(--gold) !important;
+}
+
+
+/* --- ALIANZAS ESTRATÉGICAS --- */
+.alliance-card {
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    cursor: default;
+    border: 1px solid transparent !important;
+}
+
+.alliance-card:hover {
+    background-color: white !important;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    border-color: var(--gold) !important;
+}
+
+.alliance-card i {
+    transition: transform 0.3s ease;
+}
+
+.alliance-card:hover i {
+    transform: scale(1.2);
+}
+
+/* Soporte para el borde en responsive */
+@media (min-width: 768px) {
+    .border-end-md {
+        border-right: 1px solid #dee2e6 !important;
+    }
+}
+
+/* --- SECCIÓN EXPERIENCIAS --- */
+.testimonial-card {
+    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    background: #ffffff;
+    border: 1px solid #f0f0f0 !important;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(197, 160, 89, 0.1) !important;
+    border-color: var(--gold) !important;
+}
+
+.quote-icon {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 3rem;
+    color: #f8f9fa;
+    z-index: 0;
+}
+
+.avatar-placeholder {
+    width: 45px;
+    height: 45px;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.bg-gold-gradient {
+    background: linear-gradient(135deg, #c5a059 0%, #ecd299 100%);
+}
+
+/* Efecto de enfoque en el texto al pasar el mouse */
+.testimonial-card:hover p {
+    color: var(--dark) !important;
+}
+
